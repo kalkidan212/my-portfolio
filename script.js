@@ -1,53 +1,41 @@
 
-// Active navigation link
-const navLinks = document.querySelectorAll('nav a');
+const contactForm = document.getElementById("contact-form");
 
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.forEach(item => {
-            item.classList.remove('active');
-        });
+if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-        link.classList.add('active');
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        const recipient = "sgetnet282@gmail.com";
+
+        const mailBody =
+            "Name: " + name + "\n" +
+            "Email: " + email + "\n\n" +
+            "Message:\n" + message;
+
+        const mailLink =
+            "mailto:" + recipient +
+            "?subject=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(mailBody);
+
+        window.location.href = mailLink;
     });
-});
+}
 
-// Scroll animation
-const sections = document.querySelectorAll('section');
+// Smooth scrolling for navigation links
+document.querySelectorAll('nav a, .hero-actions a').forEach(function (link) {
+    link.addEventListener("click", function (event) {
+        const target = document.querySelector(this.getAttribute("href"));
 
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('show');
+        if (target) {
+            event.preventDefault();
+            target.scrollIntoView({
+                behavior: "smooth"
+            });
         }
     });
-}, {
-    threshold: 0.15
-});
-
-sections.forEach(section => {
-    observer.observe(section);
-});
-
-// Footer current year
-document.querySelector('footer p').innerHTML =
-    `© ${new Date().getFullYear()} Kalkidan. All Rights Reserved.`;
-
-
-const contactForm = document.getElementById("contactForm");
-
-contactForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const subject = document.getElementById("subject").value;
-    const message = document.getElementById("message").value;
-
-    const body = `Name: ${name}%0AEmail: ${email}%0A%0A${message}`;
-
-    const mailLink =
-        `mailto:sgetnet282@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-
-    window.location.href = mailLink;
 });
